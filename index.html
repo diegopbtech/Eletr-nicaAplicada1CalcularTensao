@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCULAR TENSÃO, POTÊNCIA E CORRENTE MÁXIMA</title>
+</head>
+<body>
+
+    <h1>Eletrônica Aplicada 1</h1>
+    <h2>Calculadora de tensão, potência e corrente máxima</h2>
+    <p>Vbb: <input id="Vbb" type="number" value="0" min="0"></p>
+    <p>B: <input id="B" type="number" value="0" min="0"></p>
+    <p>Rb: <input id="Rb" type="number" value="0" min="0"></p>
+    <p>Vcc: <input id="Vcc" type="number" value="0" min="0"></p>
+    <p>Rc: <input id="Rc" type="number" value="0" min="0"></p>
+    <button onclick="calcular()">Calcular</button>
+    
+    <b><p id="Vce"></p>
+    <b><p id="Pot"></p>
+    <b><p id="Imax"></p>
+
+    <script>
+        function calcular() {
+          var Vbb = Number(document.getElementById("Vbb").value);
+          var B = Number(document.getElementById("B").value);
+          var Rb = Number(document.getElementById("Rb").value);
+          var Vcc = Number(document.getElementById("Vcc").value);
+          var Rc = Number(document.getElementById("Rc").value);
+
+          var i_b = (Vbb - 0.7)/Rb;
+
+          var i_c = i_b * B;
+
+          var Vce = Vcc - (Rc * i_c);
+
+          var P = Vce * i_c;
+
+          var i_c_max = Vcc/Rc;
+
+          document.getElementById("Vce").innerText = "Vce: " + Vce + " V";
+          document.getElementById("Pot").innerText = "Potência: " + P + " W";
+          document.getElementById("Imax").innerText = "Corrente Máxima: " + i_c_max + " A";
+
+        }
+    </script>
+</body>
+</html>
